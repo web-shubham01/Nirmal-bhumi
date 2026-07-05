@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Nirmal Bhumi Properties</title>
+    <meta name="description" content="Create your account to start secure land investment in India with Nirmal Bhumi Properties.">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #0A192F 0%, #172554 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .auth-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+        }
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .auth-header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+        .auth-header p {
+            color: #94A3B8;
+            font-size: 0.95rem;
+        }
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .input-label {
+            color: #E2E8F0;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .auth-input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: white;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        .auth-input:focus {
+            outline: none;
+            border-color: var(--electric-blue);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.25);
+        }
+        .auth-btn {
+            padding: 1rem;
+            background: var(--electric-blue);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .auth-btn:hover {
+            background: #2563EB;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+        .auth-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .auth-footer {
+            margin-top: 1.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #94A3B8;
+        }
+        .auth-footer a {
+            color: var(--electric-blue);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        .auth-footer a:hover {
+            color: #60A5FA;
+        }
+        .message-box {
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            display: none;
+            margin-bottom: 1.5rem;
+            animation: fadeIn 0.4s ease forwards;
+        }
+        .message-success {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #34D399;
+        }
+        .message-error {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #F87171;
+        }
+        .home-link {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+            z-index: 100;
+        }
+        .home-link:hover {
+            opacity: 1;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="custom-cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <a href="index.html" class="home-link">
+        <i data-lucide="arrow-left" style="width: 16px;"></i> Back to Home
+    </a>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Create Account</h1>
+                <p>Begin your secure real estate journey</p>
+            </div>
+
+            <div id="message-box" class="message-box"></div>
+
+            <form id="signup-form" class="auth-form">
+                <div>
+                    <label class="input-label" for="full-name">Full Name</label>
+                    <input class="auth-input" type="text" id="full-name" placeholder="John Doe" required>
+                </div>
+                <div>
+                    <label class="input-label" for="email">Email Address</label>
+                    <input class="auth-input" type="email" id="email" placeholder="john@example.com" required>
+                </div>
+                <div>
+                    <label class="input-label" for="password">Password</label>
+                    <input class="auth-input" type="password" id="password" placeholder="••••••••" minlength="6" required>
+                </div>
+                <button type="submit" id="submit-btn" class="auth-btn">
+                    <span>Create Account</span>
+                    <i data-lucide="arrow-right" style="width: 16px;"></i>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                Already have an account? <a href="login.html">Log In</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supabase scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js"></script>
+    <script src="auth-helper.js"></script>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Custom Cursor Logic
+        const cursor = document.querySelector('.custom-cursor');
+        const follower = document.querySelector('.cursor-follower');
+
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, {
+                x: e.clientX - 10,
+                y: e.clientY - 10,
+                duration: 0.1,
+                ease: "power2.out"
+            });
+            gsap.to(follower, {
+                x: e.clientX - 20,
+                y: e.clientY - 20,
+                duration: 0.3,
+                ease: "power2.out"
+            });
+        });
+
+        // Hover effect for inputs and buttons
+        const hoverables = document.querySelectorAll('a, button, input');
+        hoverables.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                gsap.to(cursor, { scale: 3, duration: 0.2 });
+                gsap.to(follower, { scale: 1.5, duration: 0.2 });
+            });
+            item.addEventListener('mouseleave', () => {
+                gsap.to(cursor, { scale: 1, duration: 0.2 });
+                gsap.to(follower, { scale: 1, duration: 0.2 });
+            });
+        });
+
+        // Form Submit Handler
+        const form = document.getElementById('signup-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const messageBox = document.getElementById('message-box');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const fullName = document.getElementById('full-name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            // Clear previous message
+            messageBox.style.display = 'none';
+            messageBox.className = 'message-box';
+            
+            // Disable button
+            submitBtn.disabled = true;
+            submitBtn.querySelector('span').innerText = 'Creating account...';
+
+            try {
+                // Call Supabase SignUp API
+                const { data, error } = await window.supabaseClient.auth.signUp({
+                    email,
+                    password,
+                    options: {
+                        data: {
+                            full_name: fullName,
+                            role: 'buyer' // default role is buyer
+                        }
+                    }
+                });
+
+                if (error) {
+                    throw error;
+                }
+
+                // Success
+                messageBox.classList.add('message-success');
+                messageBox.innerText = 'Account registered successfully! Please check your email to confirm your registration before logging in.';
+                messageBox.style.display = 'block';
+                form.reset();
+            } catch (error) {
+                // Specific errors mapping
+                let errMsg = error.message || 'Signup failed. Please try again.';
+                if (errMsg.toLowerCase().includes('email') && errMsg.toLowerCase().includes('already')) {
+                    errMsg = 'This email address is already registered.';
+                } else if (errMsg.toLowerCase().includes('weak')) {
+                    errMsg = 'Your password is too weak. Please use at least 6 characters.';
+                }
+                
+                messageBox.classList.add('message-error');
+                messageBox.innerText = errMsg;
+                messageBox.style.display = 'block';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.querySelector('span').innerText = 'Create Account';
+            }
+        });
+    </script>
+</body>
+</html>

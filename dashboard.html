@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyer Dashboard | Nirmal Bhumi Properties</title>
+    <meta name="description" content="Manage your property inquiries and land registry deals on Nirmal Bhumi.">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Supabase and animation library scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Fast head authentication session redirect -->
+    <script>
+        (function() {
+            const SUPABASE_URL = "https://cfmroycervrfqizmnxct.supabase.co";
+            const sbKey = `sb-${SUPABASE_URL.split('//')[1].split('.')[0]}-auth-token`;
+            const localSession = localStorage.getItem(sbKey);
+            if (!localSession) {
+                window.location.replace("login.html");
+            }
+        })();
+    </script>
+
+    <style>
+        /* Extra styles specific to dashboard elements */
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            min-height: 70vh;
+        }
+
+        .dashboard-header {
+            margin-bottom: 3.5rem;
+            border-bottom: 1px solid var(--accent);
+            padding-bottom: 2rem;
+        }
+
+        /* Spinner keyframes */
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--accent);
+            border-top-color: var(--electric-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1.5rem;
+        }
+
+        /* Empty state styling */
+        .empty-state {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: white;
+            border-radius: 16px;
+            border: 1px dashed var(--accent);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+        }
+
+        .empty-state-btn {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.8rem 2rem;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .empty-state-btn:hover {
+            background: var(--electric-blue);
+            transform: translateY(-2px);
+        }
+
+        /* Customized Nav Styles */
+        nav.sticky-nav {
+            position: sticky;
+            top: 0;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+            padding: 1rem 4rem;
+        }
+        
+        @media (max-width: 768px) {
+            nav.sticky-nav {
+                padding: 1rem 2rem;
+            }
+            .dashboard-container {
+                margin: 1.5rem auto;
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom mouse follower cursor elements -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Navigation Header -->
+    <nav class="sticky-nav" id="navbar">
+        <div class="logo">Nirmal Bhumi Properties</div>
+        <div class="nav-links" id="nav-links">
+            <a href="dashboard.html" style="color: var(--electric-blue); font-weight: 600; text-decoration: none;">My Dashboard</a>
+        </div>
+        <div class="nav-actions" id="nav-actions">
+            <button class="btn-login" id="btn-logout">Log Out</button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="dashboard-container">
+        <!-- Header welcome card -->
+        <div class="dashboard-header">
+            <h1 id="welcome-message" style="font-size: 2.5rem; color: var(--primary); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.5rem;">
+                Welcome Back
+            </h1>
+            <p style="color: var(--text); opacity: 0.6; font-size: 1.1rem;">Track your real estate inquiries and land registry deals in absolute transparency.</p>
+        </div>
+
+        <!-- Inquiries Display Section -->
+        <div id="inquiries-container">
+            <!-- Loading Indicator -->
+            <div id="dashboard-loader" style="text-align: center; padding: 5rem 2rem;">
+                <div class="spinner"></div>
+                <p style="color: var(--text); opacity: 0.6; font-weight: 500;">Securing dashboard session and querying database...</p>
+            </div>
+            
+            <!-- Dynamic inquiries list grid -->
+            <div class="portfolio-grid" id="inquiries-grid" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- Supabase setup files -->
+    <script src="supabase-client.js"></script>
+    <script src="auth-helper.js"></script>
+    
+    <script>
+        // Custom cursor animation using GSAP
+        const cursor = document.querySelector('.custom-cursor');
+        const follower = document.querySelector('.cursor-follower');
+
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, {
+                x: e.clientX - 10,
+                y: e.clientY - 10,
+                duration: 0.1,
+                ease: "power2.out"
+            });
+            gsap.to(follower, {
+                x: e.clientX - 20,
+                y: e.clientY - 20,
+                duration: 0.3,
+                ease: "power2.out"
+            });
+        });
+
+        // Function to bind cursor mouseenter/mouseleave hover states
+        function bindCursorHover(element) {
+            element.addEventListener('mouseenter', () => {
+                gsap.to(cursor, { scale: 3, duration: 0.2 });
+                gsap.to(follower, { scale: 1.5, duration: 0.2 });
+            });
+            element.addEventListener('mouseleave', () => {
+                gsap.to(cursor, { scale: 1, duration: 0.2 });
+                gsap.to(follower, { scale: 1, duration: 0.2 });
+            });
+        }
+
+        // Apply cursor scale hover effect to statically rendered buttons and navigation anchors
+        document.querySelectorAll('a, button').forEach(item => bindCursorHover(item));
+
+        // Authenticate session and render content
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Setup Lucide icons first
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+
+            // Bind log out button
+            const logoutBtn = document.getElementById('btn-logout');
+            if (logoutBtn && window.authHelper) {
+                logoutBtn.addEventListener('click', async () => {
+                    await window.authHelper.logout();
+                });
+            }
+
+            // Verify authentication
+            if (!window.authHelper || !window.supabaseClient) {
+                showErrorMessage("Configuration error: authHelper or supabaseClient is not loaded.");
+                return;
+            }
+
+            try {
+                // Double check authenticated session
+                const user = await window.authHelper.getCurrentUser();
+                if (!user) {
+                    window.location.replace("login.html");
+                    return;
+                }
+
+                // Query the profiles table for welcome header details
+                const { data: profile, error: profileError } = await window.supabaseClient
+                    .from('profiles')
+                    .select('full_name')
+                    .eq('id', user.id)
+                    .single();
+
+                if (!profileError && profile && profile.full_name) {
+                    document.getElementById('welcome-message').innerText = `Welcome Back, ${profile.full_name}`;
+                } else {
+                    document.getElementById('welcome-message').innerText = `Welcome Back`;
+                }
+
+                // Load User Inquiries
+                await loadInquiries(user.id);
+
+            } catch (err) {
+                console.error("Dashboard error:", err);
+                showErrorMessage("An error occurred loading your dashboard.");
+            }
+        });
+
+        // Queries the inquiries table joined with the properties table
+        async function loadInquiries(userId) {
+            const loader = document.getElementById('dashboard-loader');
+            const inquiriesGrid = document.getElementById('inquiries-grid');
+
+            try {
+                const { data: inquiries, error } = await window.supabaseClient
+                    .from('inquiries')
+                    .select('*, properties(id, title, location, image_url)')
+                    .eq('buyer_id', userId)
+                    .order('created_at', { ascending: false });
+
+                if (error) {
+                    console.error("Inquiries select error:", error.message);
+                    showErrorMessage("Could not load inquiries from database.");
+                    return;
+                }
+
+                // Clear loader
+                loader.style.display = 'none';
+
+                // Handle empty inquiries list
+                if (!inquiries || inquiries.length === 0) {
+                    renderEmptyState();
+                    return;
+                }
+
+                // Populate dynamic cards
+                inquiriesGrid.innerHTML = '';
+                inquiriesGrid.style.display = 'grid';
+
+                inquiries.forEach(inquiry => {
+                    const property = inquiry.properties;
+                    if (!property) return; // Skip if joined property record is missing
+
+                    // Status style badges
+                    let statusBadgeClass = 'badge-roi'; // default blue
+                    const statusStr = (inquiry.status || '').toLowerCase();
+                    if (statusStr.includes('discuss') || statusStr.includes('negotiat')) {
+                        statusBadgeClass = 'badge-registry'; // orange
+                    } else if (statusStr.includes('purchase') || statusStr.includes('bought') || statusStr.includes('close')) {
+                        statusBadgeClass = 'badge-title'; // green
+                    }
+
+                    // Fallback image url if missing
+                    const imgUrl = property.image_url && property.image_url.trim() !== ''
+                        ? property.image_url
+                        : 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=800';
+
+                    // Construct dynamic card elements
+                    const card = document.createElement('a');
+                    card.href = `property.html?id=${property.id}`;
+                    card.className = 'land-card fade-in';
+                    card.style.display = 'block';
+                    card.style.textDecoration = 'none';
+                    card.style.color = 'inherit';
+
+                    card.innerHTML = `
+                        <div class="card-image">
+                            <img src="${imgUrl}" alt="${property.title || 'Property'}">
+                            <div class="badge-container">
+                                <span class="badge ${statusBadgeClass}">${inquiry.status || 'Inquired'}</span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h3>${property.title || 'Unnamed Land Plot'}</h3>
+                            <p style="font-weight: 500; color: var(--text); opacity: 0.6; font-size: 0.9rem; margin-bottom: 0.5rem;">
+                                Inquired on: ${new Date(inquiry.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                            </p>
+                            <div class="card-meta">
+                                <span><i data-lucide="map-pin" style="width: 14px; margin-right: 5px;"></i> ${property.location || 'N/A'}</span>
+                            </div>
+                        </div>
+                    `;
+
+                    // Bind cursor mouseenter/mouseleave hover events to dynamically generated card link
+                    bindCursorHover(card);
+
+                    inquiriesGrid.appendChild(card);
+                });
+
+                // Update Lucide SVG elements
+                if (window.lucide) {
+                    lucide.createIcons();
+                }
+
+                // Staggered GSAP fade-in ScrollTrigger
+                if (window.gsap) {
+                    gsap.from(".land-card", {
+                        opacity: 0,
+                        y: 60,
+                        duration: 1,
+                        stagger: 0.15,
+                        ease: "power3.out"
+                    });
+                }
+
+            } catch (err) {
+                console.error("Load inquiries list exception:", err);
+                showErrorMessage("Error rendering inquiries.");
+            }
+        }
+
+        // Render clean empty state warning
+        function renderEmptyState() {
+            const container = document.getElementById('inquiries-container');
+            container.innerHTML = `
+                <div class="empty-state">
+                    <i data-lucide="folder-search" style="width: 56px; height: 56px; color: var(--electric-blue); margin-bottom: 1.5rem; stroke-width: 1.5px;"></i>
+                    <h3 style="font-size: 1.6rem; color: var(--primary); font-weight: 700; margin-bottom: 0.5rem;">You haven't inquired about any properties yet</h3>
+                    <p style="color: var(--text); opacity: 0.6; max-width: 450px; margin: 0 auto; line-height: 1.6;">
+                        Explore our premium real estate listings and secure legal lands with absolute transparency.
+                    </p>
+                    <a href="index.html#inventory" class="empty-state-btn">View Land Inventory</a>
+                </div>
+            `;
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+            
+            // Re-apply cursor hover scale on newly added button
+            const btn = document.querySelector('.empty-state-btn');
+            if (btn) bindCursorHover(btn);
+
+            if (window.gsap) {
+                gsap.from(".empty-state", { opacity: 0, y: 30, duration: 1, ease: "power3.out" });
+            }
+        }
+
+        // Render generic dashboard error messages
+        function showErrorMessage(msg) {
+            const loader = document.getElementById('dashboard-loader');
+            if (loader) {
+                loader.innerHTML = `
+                    <div style="text-align: center; color: red; padding: 2rem;">
+                        <i data-lucide="alert-triangle" style="width: 48px; height: 48px; margin-bottom: 1rem;"></i>
+                        <p style="font-weight: 600; font-size: 1.1rem;">${msg}</p>
+                    </div>
+                `;
+                if (window.lucide) {
+                    lucide.createIcons();
+                }
+            }
+        }
+    </script>
+</body>
+</html>

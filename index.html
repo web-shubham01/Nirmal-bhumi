@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nirmal Bhumi Properties | Secure Indian Land Investment</title>
+    <meta name="description" content="Secure your wealth with Nirmal Bhumi Properties. The premier real estate investment platform for high-net-worth individuals and global investors in India.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="custom-cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Global Navigation -->
+    <nav id="navbar">
+        <div class="logo">Nirmal Bhumi Properties</div>
+        <div class="nav-links" id="nav-links">
+            <a href="#inventory">Inventory</a>
+            <a href="#process">The Process</a>
+            <a href="#insights">Market Insights</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="nav-actions" id="nav-actions">
+            <a href="login.html" class="btn-login" style="text-decoration: none; display: inline-block;">Login</a>
+            <a href="#contact" class="btn-get-started nav-get-started" style="text-decoration: none; display: inline-block;">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <img src="hero.png" alt="Premium Indian Land" class="hero-video">
+        <div class="hero-content">
+            <h1 class="fade-in">Secure Your Wealth. Invest in Prime Indian Real Estate with Absolute Transparency.</h1>
+            <p class="fade-in">The fully managed, 100% legal land acquisition platform for global investors.</p>
+            <button class="btn-get-started fade-in" style="font-size: 1.1rem; padding: 1rem 2.5rem;">View Exclusive Inventory</button>
+        </div>
+    </section>
+
+    <!-- Fort Knox Trust Center -->
+    <section id="process" class="trust-center">
+        <div class="section-title">
+            <h2 class="fade-in">The "Fort Knox" Trust Center</h2>
+            <p class="fade-in">Our 3-step secure acquisition framework.</p>
+        </div>
+        
+        <div class="timeline fade-in">
+            <div class="timeline-progress" id="progress-bar"></div>
+            
+            <div class="timeline-item active" data-step="1">
+                <div class="timeline-dot">1</div>
+                <h3>Strategic Acquisition</h3>
+                <p>Verified Titles Only. We conduct 30-year title searches to ensure absolute legality.</p>
+            </div>
+            
+            <div class="timeline-item" data-step="2">
+                <div class="timeline-dot">2</div>
+                <h3>Secure Registry Hold</h3>
+                <p>1 to 6-Year management. Your deeds are stored in a secure digital deal room.</p>
+            </div>
+            
+            <div class="timeline-item" data-step="3">
+                <div class="timeline-dot">3</div>
+                <h3>Profitable Transfer</h3>
+                <p>High liquidity exits. We manage the entire transfer process to secondary buyers.</p>
+            </div>
+        </div>
+
+        <div class="compliance-banner fade-in" style="margin-top: 80px; padding: 2rem; background: var(--accent); border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 1rem; border: 1px solid rgba(0,0,0,0.05);">
+            <i data-lucide="shield-check" style="color: var(--electric-blue);"></i>
+            <span style="font-weight: 600; color: var(--primary);">Compliance Guarantee: All deeds are verified by local authorities.</span>
+        </div>
+    </section>
+
+    <!-- Interactive Land Portfolio -->
+    <section id="inventory" class="portfolio">
+        <div class="section-title">
+            <h2 class="fade-in">Exclusive Land Inventory</h2>
+            <p class="fade-in">Curated plots with high appreciation potential.</p>
+        </div>
+
+        <div class="portfolio-grid" id="portfolio-grid">
+            <!-- Dynamic properties will be loaded here -->
+        </div>
+    </section>
+
+    <!-- Authority & Media Section -->
+    <section class="authority">
+        <h2 class="fade-in">See the Transformation. Watch Our Case Studies.</h2>
+        <p class="fade-in" style="opacity: 0.7; margin-top: 1rem;">Dynamic mini-documentaries breaking down the math of real land flips.</p>
+        
+        <div class="video-container fade-in">
+            <video 
+                src="https://labs.google/fx/api/og-video/shared/33654a4b-51b3-4044-8347-4843f2e7a7c7" 
+                poster="hero.png" 
+                controls 
+                loop 
+                muted 
+                playsinline
+                preload="none"
+                style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px; display: block;"
+            ></video>
+        </div>
+    </section>
+
+    <!-- Lead Capture Engine (Investment Kit) -->
+    <section id="investment-kit" class="lead-capture">
+        <div class="capture-box fade-in" style="flex-direction: column; align-items: stretch; gap: 2rem;">
+            <div style="display: flex; gap: 4rem; align-items: center; justify-content: space-between; width: 100%; flex-wrap: wrap;">
+                <div class="capture-text" style="flex: 1; min-width: 280px;">
+                    <h2 style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;">Unlock the 2026 Insider Investment Kit.</h2>
+                    <p style="color: var(--text); opacity: 0.8; line-height: 1.6;">Get our Visual ROI Map, The '5 Fatal Red Flags' Safety Checklist, and exclusive video breakdowns sent directly to your inbox.</p>
+                    <div id="kit-success-msg" style="display: none; margin-top: 1.5rem; padding: 1rem; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); color: #059669; border-radius: 8px; font-weight: 600; text-align: center;">
+                        Check your inbox shortly.
+                    </div>
+                    <div id="kit-error-msg" style="display: none; margin-top: 1.5rem; padding: 1rem; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: #DC2626; border-radius: 8px; font-weight: 600; text-align: center;">
+                        Something went wrong, please try again.
+                    </div>
+                </div>
+                <form class="capture-form" id="investment-kit-form" style="flex: 1; min-width: 280px;">
+                    <div class="input-group">
+                        <input type="text" id="kit-name" placeholder="Full Name" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="kit-email" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="tel" id="kit-phone" placeholder="WhatsApp Number" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Send Me The Data</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="lead-capture" style="background: white; border-top: 1px solid var(--accent); padding-top: 5rem; padding-bottom: 5rem;">
+        <div class="capture-box fade-in" style="background: var(--background); flex-direction: column; align-items: stretch; gap: 2rem;">
+            <div style="display: flex; gap: 4rem; align-items: center; justify-content: space-between; width: 100%; flex-wrap: wrap;">
+                <div class="capture-text" style="flex: 1; min-width: 280px;">
+                    <h2 style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;">Get in Touch</h2>
+                    <p style="color: var(--text); opacity: 0.8; line-height: 1.6;">Have questions about land investments or legal registration? Send us a message and our team will guide you.</p>
+                    <div id="contact-success-msg" style="display: none; margin-top: 1.5rem; padding: 1rem; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); color: #059669; border-radius: 8px; font-weight: 600; text-align: center;">
+                        Thanks! We'll be in touch within 24 hours.
+                    </div>
+                    <div id="contact-error-msg" style="display: none; margin-top: 1.5rem; padding: 1rem; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: #DC2626; border-radius: 8px; font-weight: 600; text-align: center;">
+                        Something went wrong, please try again.
+                    </div>
+                </div>
+                <form class="capture-form" id="contact-form" style="flex: 1; min-width: 280px;">
+                    <input type="hidden" id="contact-source" value="Contact Form">
+                    <div class="input-group">
+                        <input type="text" id="contact-name" placeholder="Full Name" required style="width: 100%; padding: 1rem; border: 1px solid var(--accent); border-radius: 10px; font-family: inherit; font-size: 1rem; transition: all 0.3s ease;">
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="contact-email" placeholder="Email Address" required style="width: 100%; padding: 1rem; border: 1px solid var(--accent); border-radius: 10px; font-family: inherit; font-size: 1rem; transition: all 0.3s ease;">
+                    </div>
+                    <div class="input-group">
+                        <input type="tel" id="contact-phone" placeholder="Phone Number" required style="width: 100%; padding: 1rem; border: 1px solid var(--accent); border-radius: 10px; font-family: inherit; font-size: 1rem; transition: all 0.3s ease;">
+                    </div>
+                    <div class="input-group">
+                        <textarea id="contact-message" placeholder="Your Message" required rows="4" style="width: 100%; padding: 1rem; border: 1px solid var(--accent); border-radius: 10px; font-family: inherit; font-size: 1rem; transition: all 0.3s ease; resize: vertical;"></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit" style="padding: 1.2rem; background: var(--primary); color: white; border: none; border-radius: 10px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.3s ease;">Submit</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="logo" style="color: white;">Nirmal Bhumi</div>
+        <div style="font-size: 0.9rem; opacity: 0.6;">&copy; 2026 Nirmal Bhumi Properties. All Rights Reserved.</div>
+        <div class="nav-links">
+            <a href="#" style="color: white;">Terms</a>
+            <a href="#" style="color: white;">Privacy</a>
+            <a href="#" style="color: white;">Legal</a>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <div class="whatsapp-float">
+        <i data-lucide="message-circle" style="color: white;"></i>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Supabase CDN and Client Script -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js"></script>
+    <script src="auth-helper.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
